@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11          # Sobol sampling for the Monte Carlo
+matplotlib>=3.8
+pulp>=2.8,<4         # PuLP 4.x changed the LpVariable API
+highspy>=1.7         # HiGHS MILP solver (PuLP falls back to CBC if missing)
+joblib>=1.3          # solves the daily MILPs in parallel
+jupyter

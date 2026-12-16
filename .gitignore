@@ -1,0 +1,11 @@
+# Market data is licensed and not redistributed (see data/README.md)
+data/**
+!data/README.md
+
+# Solver results cache, rebuilt on the first run
+results/cache/
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
