@@ -115,7 +115,7 @@ def apply_shocks(p, base):
 def ccgt_fin_leg(css_da, fwd):
     """Rolling Intrinsic financial P&L [EUR/yr, 1 MW] on the (shocked) forward curves.
 
-    Kept identical to the run that produced results/stochastic_results_400.pkl:
+    Kept identical to the run that produced results/stochastic_results_400.csv:
     the 12 monthly EUR/MWh rates are averaged unweighted, then x the year's peak
     hours (the deterministic CCGT section weights by each month's peak hours;
     the difference is ~0.2%)."""
@@ -177,10 +177,10 @@ def run_monte_carlo(base, scenarios, n_jobs=None, save_to=None):
         print(f"  [{i+1}/{len(scenarios)}] {label:10s} {res['solve_time_s']:6.0f}s "
               f"(elapsed {time.time()-t0:,.0f}s)")
         if save_to is not None and (i + 1) % 10 == 0:
-            pd.DataFrame(rows).to_pickle(save_to)
+            pd.DataFrame(rows).to_csv(save_to, index=False)
     df = pd.DataFrame(rows)
     if save_to is not None:
-        df.to_pickle(save_to)
+        df.to_csv(save_to, index=False)
     return df
 
 
@@ -191,8 +191,7 @@ ASSETS = {"CCGT_standalone_eur": "CCGT", "BESS_standalone_eur": "BESS", "Coloc_e
 def derive_metrics(results):
     """Comparable per-asset totals (EUR/MW/yr) and the paired co-location premium.
 
-    Always rebuilt from the raw columns: the saved results file was patched after
-    a BESS fix, so any pre-computed summary columns in it may be stale."""
+    Always rebuilt from the raw columns, so the results file only stores those."""
     df = results.copy()
     df["CCGT_standalone_eur"] = df["CCGT_only_total_eur"] + df["CCGT_fin_eur"]
     df["BESS_standalone_eur"] = df["BESS_total_eur"]

@@ -40,7 +40,7 @@ jupyter lab thesis_main.ipynb
    to re-solve.
 3. `QUICK_TEST = True` runs everything on a two-week window, to check the setup.
 4. The Monte Carlo (400 scenarios × a full year of MILPs) takes days, so the notebook
-   loads the saved run in `results/stochastic_results_400.pkl` by default. Set
+   loads the saved run in `results/stochastic_results_400.csv` by default. Set
    `RUN_MONTE_CARLO = True` to re-run it (it also needs `css_2024.csv`).
 
 ## Main modelling choices
